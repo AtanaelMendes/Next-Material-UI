@@ -22,7 +22,7 @@ import Confirm from '@/components/ui/overlays/Confirm';
 import Checkbox from '@/components/ui/inputs/Checkbox';
 import Radio from '@/components/ui/inputs/Radio';
 import InputText from '@/components/ui/inputs/InputText';
-import InputHora from '@/components/ui/inputs/inputHora';
+import InputHora from '@/components/ui/inputs/InputHora';
 import ProgressBar from '@/components/ui/inputs/ProgressBar';
 import Select from '@/components/ui/inputs/Select';
 import { Pagination } from '@/components/ui/navigation/Pagination';
