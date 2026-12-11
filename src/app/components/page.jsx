@@ -22,6 +22,7 @@ import Confirm from '@/components/ui/overlays/Confirm';
 import Checkbox from '@/components/ui/inputs/Checkbox';
 import Radio from '@/components/ui/inputs/Radio';
 import InputText from '@/components/ui/inputs/InputText';
+import InputHora from '@/components/ui/inputs/inputHora';
 import ProgressBar from '@/components/ui/inputs/ProgressBar';
 import Select from '@/components/ui/inputs/Select';
 import { Pagination } from '@/components/ui/navigation/Pagination';
@@ -205,6 +206,7 @@ export default function ComponentsPage() {
   const [checkB, setCheckB] = useState(true);
   const [radioVal, setRadioVal] = useState('opt2');
   const [inputVal, setInputVal] = useState('');
+  const [ponto, setPonto] = useState({ entrada: '', saida: '17:45' });
   const [progress, setProgress] = useState(65);
   const [selectVal, setSelectVal] = useState('');
   const [leftOpen, setLeftOpen] = useState(false);
@@ -225,6 +227,10 @@ export default function ComponentsPage() {
   const handleInputChange = useCallback((id, val) => {
     setInputVal(val);
   }, []);
+
+  const handleHoraChange = (id, hora) => {
+    setPonto((previous) => ({ ...previous, [id]: hora }));
+  };
 
   const handleSelectChange = useCallback((id, val) => {
     setSelectVal(val);
@@ -614,6 +620,22 @@ export default function ComponentsPage() {
               7. INPUTS
           ══════════════════════════════════════════════════════════════════ */}
           <Section id="inputs" title="📝 Inputs" description="src/components/ui/inputs/ — Componentes de formulário.">
+
+            <div id="input-hora" className="scroll-mt-20">
+              <SubSection title="InputHora">
+                <p className="mb-5 text-sm text-content-muted">
+                  Digite até quatro números e pressione <kbd className="font-semibold text-content">Enter</kbd> ou <kbd className="font-semibold text-content">Tab</kbd>. Por exemplo, <strong className="font-semibold text-content">133</strong> vira 13:30. No relógio, use as setas e confirme a hora e os minutos com <kbd className="font-semibold text-content">Enter</kbd> ou selecione com o mouse.
+                </p>
+                <div className="grid max-w-md gap-5 sm:grid-cols-2">
+                  <InputHora id="entrada" label="Entrada" value={ponto.entrada} onChange={handleHoraChange} />
+                  <InputHora id="saida" label="Saída" value={ponto.saida} onChange={handleHoraChange} />
+                </div>
+                <p aria-live="polite" className="mt-4 text-sm text-content-muted">
+                  Marcações confirmadas <span className="font-semibold text-content tabular-nums">{ponto.entrada || '—'} / {ponto.saida || '—'}</span>
+                </p>
+                <CodeSnippet code={'<InputHora id="entrada" label="Entrada" value={entrada} onChange={(id, hora) => setEntrada(hora)} />'} />
+              </SubSection>
+            </div>
 
             <SubSection title="InputText">
               <div className="max-w-sm space-y-3">
