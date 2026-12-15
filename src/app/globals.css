@@ -208,3 +208,77 @@ textarea {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
+
+
+/* Material-inspired notifications inherit live theme tokens, including open toasts. */
+.app-toaster {
+  --toastify-color-light: var(--surface-elevated);
+  --toastify-text-color-light: var(--content);
+  --toastify-color-success: var(--success);
+  --toastify-color-info: var(--info);
+  --toastify-color-warning: var(--warning);
+  --toastify-color-error: var(--danger);
+  --toastify-font-family: var(--font-geist-sans), Arial, sans-serif;
+  --toastify-toast-width: 380px;
+  --toastify-z-index: 9999;
+}
+
+.app-toaster .app-toast {
+  background: var(--surface-elevated);
+  color: var(--content);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--app-toast-accent, var(--info));
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+  align-items: flex-start;
+  padding: 16px;
+}
+
+.app-toaster .Toastify__toast--success { --app-toast-accent: var(--success); }
+.app-toaster .Toastify__toast--info { --app-toast-accent: var(--info); }
+.app-toaster .Toastify__toast--warning { --app-toast-accent: var(--warning); }
+.app-toaster .Toastify__toast--error { --app-toast-accent: var(--danger); }
+.app-toaster .Toastify__toast-icon { margin-top: 3px; }
+.app-toast-content { display: flex; gap: 12px; width: 100%; min-width: 0; }
+.app-toast-text { flex: 1; min-width: 0; }
+.app-toast-title { display: block; font-size: 14px; margin-bottom: 4px; }
+.app-toast-message { color: var(--content-secondary); font-size: 14px; overflow-wrap: anywhere; }
+.app-toast-action {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-text);
+}
+.app-toast-action:hover, .app-toast-close:hover { background: var(--hover); }
+.app-toast-action:disabled { opacity: .6; cursor: wait; }
+.app-toast-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--content);
+  font-size: 24px;
+  line-height: 1;
+}
+
+@media (max-width: 480px) {
+  .app-toaster.Toastify__toast-container {
+    width: calc(100% - 24px);
+    left: 12px;
+    right: 12px;
+    padding-top: env(safe-area-inset-top);
+  }
+  .app-toaster .app-toast { margin-bottom: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-toaster .Toastify__toast {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

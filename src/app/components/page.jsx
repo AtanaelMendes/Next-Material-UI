@@ -2,6 +2,7 @@
 
 import React, { useState, useCallback } from 'react';
 import Link from 'next/link';
+import ToasterDemo from '@/components/ui/toaster/ToasterDemo';
 
 // ── UI Components ────────────────────────────────────────────────────────────
 import Button from '@/components/ui/buttons/Button';
@@ -112,6 +113,7 @@ const PropTable = ({ props: propList }) => (
 // SIDEBAR NAV
 // ─────────────────────────────────────────────────────────────────────────────
 const NAV_ITEMS = [
+  { id: 'toaster', label: 'Toaster', icon: faBell },
   { id: 'buttons', label: 'Buttons', icon: faCube },
   { id: 'pills', label: 'PillsBadge', icon: faStar },
   { id: 'cards', label: 'Cards', icon: faLayerGroup },
@@ -1185,6 +1187,8 @@ const [playgroundRightOpen, setPlaygroundRightOpen] = useState(false);
               ]} />
             </SubSection>
           </Section>
+
+          <ToasterDemo />
 
           {/* ── Back to top ─────────────────────────────────────────────────── */}
           <div className="flex justify-center mt-8 pb-12">
