@@ -1,10 +1,9 @@
 import { faCloudUploadAlt } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useAppContext } from "@/context/AppContext";
+import { toaster as toast } from "@/components/ui/toaster";
 import { useState, useRef } from "react";
 
 const InputFile = (props) => {
-    const { toast } = useAppContext();
     const [dragging, setDragging] = useState(false);
     const [selectedFile, setSelectedFile] = useState(null);
     const [selectedFileName, setSelectedFileName] = useState(null);
@@ -78,7 +77,7 @@ const InputFile = (props) => {
 
         // Verifica se a extensão do arquivo está na lista de permitidas
         let extension = file.name.split(".").pop().toLowerCase();
-        extension = `.${extension}`;
+
         if (!allowedExtensions.includes(extension)) {
             toast.error(`Arquivo inválido! Arquivos aceitos: ${allowedExtensions.join(", ")}`);
             setSelectedFileName("");
@@ -95,14 +94,14 @@ const InputFile = (props) => {
 
         //Seta o valor no elemento pai
         if (typeof props.onChange == "function") {
-            props.onChange(event.target.id, file);
+            props.onChange(props.id || "fileInput", file);
         }
 
         return true;
     };
 
     function hasError() {
-        return props.required?.hasOwnProperty(props.id) && props.required[id].error;
+        return props.required?.hasOwnProperty(props.id) && props.required[props.id].error;
     }
 
     function renderError() {
@@ -159,7 +158,7 @@ const InputFile = (props) => {
                     className="hidden"
                     disabled={props?.disabled}
                     onChange={handleFileInputChange}
-                    accept={`${allowedExtensions.join(", ")}`}
+                    accept={allowedExtensions.map((extension) => "." + extension).join(",")}
                 />
             </div>
             {props?.helperText && <div className="text-xs text-info-text"> {props.helperText} </div>}

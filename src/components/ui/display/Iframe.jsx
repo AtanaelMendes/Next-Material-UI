@@ -7,13 +7,11 @@ const Iframe = ({ id, src, title, params, visible, active, className, callback})
     const [ready, setReady] = useState(false);
 
     const updateIframeSrc = () => {
-        let srcParams = "";
-        if (params) {
-            srcParams = new URLSearchParams(params || {}).toString();
-            setIframSrc(`${process.env.NEXT_PUBLIC_BASE_URL}/${src}?${srcParams}`);
-        } else {
-            setIframSrc(`${process.env.NEXT_PUBLIC_BASE_URL}/${src}`);
-        }
+        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || window.location.origin;
+        const url = new URL(src, baseUrl.endsWith("/") ? baseUrl : baseUrl + "/");
+        if (params) url.search = new URLSearchParams(params).toString();
+        setReady(false);
+        setIframSrc(url.toString());
     };
 
     useEffect(() => {
@@ -22,17 +20,18 @@ const Iframe = ({ id, src, title, params, visible, active, className, callback})
 
     const handleIframeCallback = useCallback((event) => {
         const allowedOrigins = [
+            window.location.origin,
             'http://localhost:3000',
             'http://localhost',
             process.env.NEXT_PUBLIC_BASE_URL
         ];
         
-        if (!allowedOrigins.includes(event.origin)) return;
-        const { type, payload } = event.data;
+        if (event.source !== document.getElementById(id || "iframe_component")?.contentWindow || !allowedOrigins.includes(event.origin)) return;
+        const { type, payload } = event.data || {};
         if (typeof callback === "function") {
             callback(type, payload);
         }
-    }, [callback]);
+    }, [callback, id]);
 
     useEffect(() => {
         window.addEventListener('message', handleIframeCallback);
@@ -53,10 +52,10 @@ const Iframe = ({ id, src, title, params, visible, active, className, callback})
                 onLoad={() => setReady(true)}
             />
         );
-    }, [iframSrc, active]);
+    }, [iframSrc, active, id, title, className]);
 
     return (
-        <div className={`flex-col w-full h-full min-h-100 min-w-100 ${visible ? "flex" : "hidden"} relative`}>
+        <div className={`flex-col w-full h-full min-h-64 min-w-0 ${visible ? "flex" : "hidden"} relative`}>
             <Loading active={!ready} />
             {renderFrame()}
         </div>

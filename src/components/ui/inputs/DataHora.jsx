@@ -27,10 +27,11 @@ const DataHora = (props) => {
     }
 
     const setDataHoraAtual = useCallback(() => {
-        let now = moment(new Date());
-        setData(now.format('YYYY-MM-DD'));
-        setHora(now.format('HH:mm'));
-    });
+        const now = new Date();
+        const pad = (value) => String(value).padStart(2, '0');
+        setData(`${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`);
+        setHora(`${pad(now.getHours())}:${pad(now.getMinutes())}`);
+    }, []);
 
     useEffect(() => {
         if (typeof props.onChangeFunction === 'function' && data != "" && hora != "") {
