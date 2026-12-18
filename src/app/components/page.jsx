@@ -2,6 +2,9 @@
 
 import React, { useState, useCallback } from 'react';
 import Link from 'next/link';
+import ToasterDemo from '@/components/ui/toaster/ToasterDemo';
+import AdditionalExamples from './AdditionalExamples';
+import CatalogCoverage from './CatalogCoverage';
 
 // ── UI Components ────────────────────────────────────────────────────────────
 import Button from '@/components/ui/buttons/Button';
@@ -112,6 +115,13 @@ const PropTable = ({ props: propList }) => (
 // SIDEBAR NAV
 // ─────────────────────────────────────────────────────────────────────────────
 const NAV_ITEMS = [
+  { id: 'dates', label: 'Datas e horários', icon: faEdit },
+  { id: 'more-inputs', label: 'Mais campos', icon: faSliders },
+  { id: 'more-ui', label: 'Mais componentes', icon: faCube },
+  { id: 'more-overlays', label: 'Mais diálogos', icon: faWarning },
+  { id: 'integrations', label: 'Integrações', icon: faCode },
+  { id: 'coverage', label: 'Índice completo', icon: faBookOpen },
+  { id: 'toaster', label: 'Toaster', icon: faBell },
   { id: 'buttons', label: 'Buttons', icon: faCube },
   { id: 'pills', label: 'PillsBadge', icon: faStar },
   { id: 'cards', label: 'Cards', icon: faLayerGroup },
@@ -1185,6 +1195,10 @@ const [playgroundRightOpen, setPlaygroundRightOpen] = useState(false);
               ]} />
             </SubSection>
           </Section>
+
+          <ToasterDemo />
+          <AdditionalExamples />
+          <CatalogCoverage />
 
           {/* ── Back to top ─────────────────────────────────────────────────── */}
           <div className="flex justify-center mt-8 pb-12">

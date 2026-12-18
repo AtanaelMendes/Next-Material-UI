@@ -1,10 +1,9 @@
 import { cn } from "@/assets/utils";
-import { useAppContext } from "@/context/AppContext";
+import { toaster as toast } from "@/components/ui/toaster";
 import { faCopy } from "@fortawesome/free-regular-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const Clipboard = ({ children, className, onClick, textToStore }) => {
-    const { toast } = useAppContext();
 
     const copyTextToClipboard = async () => {
         if (navigator.clipboard) {
@@ -12,7 +11,7 @@ const Clipboard = ({ children, className, onClick, textToStore }) => {
                 await navigator.clipboard.writeText(textToStore || children);
                 toast.success("Texto copiado!");
             } catch (err) {
-                console.error("Erro ao copiar texto:", err);
+                toast.danger("Não foi possível copiar o texto.");
             }
         }
     };

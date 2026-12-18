@@ -13,7 +13,7 @@ const TimePicker = ({ value, onChange, label, required, id, className }) => {
         <>
             {
                 label && <label htmlFor={id || "time"} className="inline-flex mb-2 text-sm font-medium text-content">
-                    {required && <FontAwesomeIcon icon={faAsterisk} width="10" height="10" color="red" className="self-start mr-1"/>{label}
+                    {required && <FontAwesomeIcon icon={faAsterisk} width="10" height="10" color="red" className="self-start mr-1"/>}{label}
                 </label>
             }
             <div className="relative">

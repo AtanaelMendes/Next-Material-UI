@@ -79,6 +79,7 @@ const Calendar = ({ year, month, onSelectDate, selectedDate }) => {
                 {days.map((day, idx) => (
                     <button
                         key={idx}
+                        type="button"
                         onClick={() => day && onSelectDate(new Date(year, month, day))}
                         disabled={!day}
                         className={cn(
@@ -105,8 +106,8 @@ const DatePicker = ({ label, onChange, id, maxDate, defaultDate, required }) => 
     const [selectedDate, setSelectedDate] = useState(
         defaultDate && isValidDate(defaultDate) ? new Date(defaultDate) : null,
     );
-    const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
-    const [currentMonth, setCurrentMonth] = useState(new Date().getMonth());
+    const [currentYear, setCurrentYear] = useState(selectedDate?.getFullYear() ?? new Date().getFullYear());
+    const [currentMonth, setCurrentMonth] = useState(selectedDate?.getMonth() ?? new Date().getMonth());
     const [inputValue, setInputValue] = useState(
         defaultDate && isValidDate(defaultDate) ? formatDate(defaultDate, "dd/MM/yyyy") : "",
     );
@@ -183,11 +184,17 @@ const DatePicker = ({ label, onChange, id, maxDate, defaultDate, required }) => 
                     placeholder="Selecione uma data"
                     className="outline-none bg-transparent w-full text-content placeholder:text-content-muted"
                     readOnly
+                    aria-expanded={show}
+                    aria-haspopup="dialog"
+                    onKeyDown={(event) => {
+                        if (event.key === "Escape") { event.stopPropagation(); setShow(false); }
+                        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setShow((open) => !open); }
+                    }}
                 />
             </div>
 
             {show && (
-                <div className="absolute top-full mt-2 z-50">
+                <div role="dialog" aria-label={label || "Calendário"} className="absolute top-full mt-2 z-50 max-w-[calc(100vw-3rem)] overflow-x-auto">
                     <div className="bg-surface border border-border rounded-lg shadow-lg p-4">
                         <div className="flex justify-between items-center mb-4">
                             <button type="button" aria-label="Mês anterior" onClick={handlePrevMonth} className="p-1 hover:bg-hover rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
@@ -209,12 +216,14 @@ const DatePicker = ({ label, onChange, id, maxDate, defaultDate, required }) => 
 
                         <div className="flex gap-2 mt-4">
                             <button
+                                type="button"
                                 onClick={() => { const today = new Date(); handleSelectDate(today); }}
                                 className="flex-1 px-3 py-1 bg-primary text-primary-content rounded hover:bg-primary-hover text-sm"
                             >
                                 Hoje
                             </button>
                             <button
+                                type="button"
                                 onClick={() => {
                                     setInputValue("");
                                     setSelectedDate(null);

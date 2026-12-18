@@ -2,10 +2,9 @@ import { useEffect, useState } from "react";
 import InputTextArea from "../inputs/InputTextArea";
 import Button from "@/components/ui/buttons/Button";
 import { empty } from "@/assets/utils";
-import { useAppContext } from "@/context/AppContext";
+import { toaster as toast } from "@/components/ui/toaster";
 
 const Dialog = (props) => {
-    const { toast } = useAppContext();
     const [description, setDescription] = useState("");
 
     const closeDialog = () => {
